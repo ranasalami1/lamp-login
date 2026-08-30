@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lamp Login Animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center,#151515 0%,#0b0b0b 50%,#000 100%);
+overflow:hidden;
+color:#fff
+}
+.container{
+position:relative;
+width:1100px;
+max-width:95%;
+min-height:650px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:40px
+}
+.left-side,.right-side{
+position:relative;
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center
+}
+
+/* Floating particles */
+.particles span{
+position:absolute;
+width:6px;
+height:6px;
+background:#580d0d;
+border-radius:50%;
+box-shadow:0 0 10px #4d0c0c,0 0 20px #3a0606,0 0 40px #9e1919;
+animation:float 6s linear infinite
+}
+.particles span:nth-child(1){top:8%;left:10%;animation-delay:0s}
+.particles span:nth-child(2){top:20%;left:35%;animation-delay:1s}
+.particles span:nth-child(3){top:35%;left:20%;animation-delay:2s}
+.particles span:nth-child(4){top:60%;left:15%;animation-delay:3s}
+.particles span:nth-child(5){top:70%;left:40%;animation-delay:1.5s}
+.particles span:nth-child(6){top:85%;left:25%;animation-delay:2.5s}
+.particles span:nth-child(7){top:30%;right:10%;animation-delay:1.2s}
+.particles span:nth-child(8){bottom:15%;right:20%;animation-delay:2.2s}
+.particles span:nth-child(9){top:12%;right:28%;animation-delay:3.2s}
+.particles span:nth-child(10){bottom:28%;right:8%;animation-delay:.7s}
+@keyframes float{
+0%,100%{transform:translateY(0);opacity:.4}
+50%{transform:translateY(-16px);opacity:1}
+}
+
+/* Lamp area */
+.lamp-scene{
+position:relative;
+width:420px;
+height:520px;
+display:flex;
+justify-content:center;
+align-items:flex-start
+}
+.lamp{
+position:relative;
+width:220px;
+height:460px
+}
+.glow{
+position:absolute;
+top:35px;
+left:50%;
+transform:translateX(-50%);
+width:180px;
+height:180px;
+border-radius:50%;
+background:rgba(247,213,72,.22);
+filter:blur(30px);
+opacity:0;
+transition:.5s
+}
+.shade{
+position:absolute;
+top:40px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:55px;
+background:linear-gradient(to bottom,#202020,#080808);
+border-radius:60px 60px 18px 18px;
+z-index:3;
+box-shadow:0 8px 18px rgba(0,0,0,.45)
+}
+.shade::after{
+content:'';
+position:absolute;
+bottom:-4px;
+left:0;
+width:100%;
+height:10px;
+background:#0c0c0c;
+border-radius:0 0 12px 12px
+}
+.bulb{
+position:absolute;
+top:76px;
+left:50%;
+transform:translateX(-50%);
+width:86px;
+height:14px;
+background:#6b1212;
+border-radius:10px;
+z-index:2;
+opacity:.35;
+transition:.5s;
+box-shadow:none
+}
+.stand{
+position:absolute;
+top:88px;
+left:50%;
+transform:translateX(-50%);
+width:6px;
+height:300px;
+background:linear-gradient(to bottom,#2c2c2c,#0a0a0a);
+border-radius:10px
+}
+.base{
+position:absolute;
+bottom:36px;
+left:50%;
+transform:translateX(-50%);
+width:90px;
+height:14px;
+background:linear-gradient(to bottom,#1b1b1b,#050505);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.5)
+}
+.base-shadow{
+position:absolute;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+width:150px;
+height:30px;
+background:rgba(247,213,72,.15);
+filter:blur(15px);
+border-radius:50%;
+opacity:0;
+transition:.5s
+}
+
+/* Light beam */
+.light{
+position:absolute;
+top:88px;
+left:50%;
+transform:translateX(-50%);
+width:320px;
+height:340px;
+clip-path:polygon(36% 0%,64% 0%,100% 100%,0% 100%);
+background:linear-gradient(to bottom,rgba(226, 7, 7, 0.85),rgba(100, 5, 5, 0.25),rgba(247,213,72,.03));
+filter:blur(2px);
+opacity:0;
+transition:.5s;
+z-index:1
+}
+
+/* Pull cord */
+.cord{
+position:absolute;
+top:85px;
+right:58px;
+width:2px;
+height:92px;
+background:#7f7f7f;
+z-index:4
+}
+.knob{
+position:absolute;
+bottom:-10px;
+left:50%;
+transform:translateX(-50%);
+width:18px;
+height:18px;
+border-radius:50%;
+background:#000000;
+border:2px solid #fff3b0;
+box-shadow:0 0 10px rgba(0, 1, 2, 0.6);
+cursor:pointer;
+transition:.2s
+}
+.knob:active{transform:translateX(-50%) translateY(6px)}
+
+/* ON state */
+.lamp.on .light{opacity:1}
+.lamp.on .glow{opacity:1}
+.lamp.on .base-shadow{opacity:1}
+.lamp.on .bulb{
+opacity:1;
+box-shadow:0 0 12px #fff4b1,0 0 30px #460606,0 0 60px rgba(129, 12, 12, 0.7)
+}
+
+/* Login card */
+.card{
+width:380px;
+padding:34px 28px;
+border-radius:26px;
+background:rgba(105, 27, 27, 0.06);
+backdrop-filter:blur(12px);
+border:1px solid rgba(95, 7, 7, 0.08);
+box-shadow:0 20px 60px rgba(105, 18, 18, 0.35)
+}
+.card h1{
+font-size:2rem;
+font-weight:700;
+margin-bottom:8px
+}
+.card p{
+font-size:.92rem;
+color:#c9c9c9;
+margin-bottom:24px
+}
+.input-box{
+position:relative;
+margin-bottom:16px
+}
+.input-box input{
+width:100%;
+padding:15px 45px 15px 16px;
+border:none;
+outline:none;
+background:#111114;
+color:#420404;
+border-radius:14px;
+font-size:.95rem;
+border:1px solid rgba(255,255,255,.05)
+}
+.input-box span{
+position:absolute;
+right:16px;
+top:50%;
+transform:translateY(-50%);
+color:#8b8b8b;
+font-size:1rem;
+cursor:pointer;
+user-select:none
+}
+.btn{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:14px;
+background:#680303;
+color:#111;
+font-size:1rem;
+font-weight:700;
+cursor:pointer;
+margin-top:8px;
+transition:.3s
+}
+.btn:hover{transform:translateY(-2px)}
+.divider{
+display:flex;
+align-items:center;
+gap:12px;
+margin:22px 0 18px;
+color:#5e1010;
+font-size:.8rem
+}
+.divider::before,.divider::after{
+content:'';
+flex:1;
+height:1px;
+background:rgba(255,255,255,.08)
+}
+.socials{
+display:flex;
+gap:14px
+}
+.socials button{
+flex:1;
+padding:13px;
+border:none;
+border-radius:14px;
+background:rgba(255,255,255,.05);
+color:#501515;
+cursor:pointer;
+border:1px solid rgba(255,255,255,.07)
+}
+.status{
+margin-top:14px;
+font-size:.9rem;
+color:#4d0d0d;
+min-height:24px
+}
+
+@media(max-width:920px){
+.container{
+flex-direction:column;
+padding:30px 0
+}
+.lamp-scene{height:430px}
+.card{width:100%;max-width:420px}
+}
+</style>
+</head>
+<body>
+
+<div class="particles">
+<span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+<div class="left-side">
+<div class="lamp-scene">
+<div class="lamp" id="lamp">
+<div class="glow"></div>
+<div class="shade"></div>
+<div class="bulb"></div>
+<div class="light"></div>
+<div class="stand"></div>
+<div class="base"></div>
+<div class="base-shadow"></div>
+<div class="cord">
+<div class="knob" id="toggleLamp"></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="right-side">
+<div class="card">
+<h1>Welcome Back</h1>
+<p>Enter your details to access your account</p>
+
+<div class="input-box">
+<input type="text" placeholder="Username">
+<span>👤</span>
+</div>
+
+<div class="input-box">
+<input type="email" placeholder="Email Address">
+<span>✉️</span>
+</div>
+
+<div class="input-box">
+<input type="password" placeholder="Password" id="password">
+<span id="togglePassword">👁️</span>
+</div>
+
+<button class="btn" id="signInBtn">Sign In</button>
+
+<div class="divider">OR CONTINUE WITH</div>
+
+<div class="socials">
+<button>Google</button>
+<button>GitHub</button>
+</div>
+
+<div class="status" id="statusText"></div>
+</div>
+</div>
+</div>
+
+<script>
+const lamp=document.getElementById('lamp');
+const toggleLamp=document.getElementById('toggleLamp');
+const password=document.getElementById('password');
+const togglePassword=document.getElementById('togglePassword');
+const signInBtn=document.getElementById('signInBtn');
+const statusText=document.getElementById('statusText');
+
+toggleLamp.addEventListener('click',()=>{
+lamp.classList.toggle('on');
+});
+
+togglePassword.addEventListener('click',()=>{
+if(password.type==='password'){
+password.type='text';
+togglePassword.textContent='🙈';
+}else{
+password.type='password';
+togglePassword.textContent='👁️';
+}
+});
+
+signInBtn.addEventListener('click',()=>{
+lamp.classList.add('on');
+statusText.textContent='Signing in...';
+signInBtn.textContent='Loading...';
+signInBtn.disabled=true;
+
+setTimeout(()=>{
+statusText.textContent='Login animation completed ✨';
+signInBtn.textContent='Sign In';
+signInBtn.disabled=false;
+},2000);
+});
+</script>
+
+</body>
+</html>
